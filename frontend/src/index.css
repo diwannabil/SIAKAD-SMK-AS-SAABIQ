@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink-800;
+  }
+
+  ::selection {
+    @apply bg-gold-300 text-ink-950;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #d9d9de transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #d9d9de;
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-ink-100/80 bg-white shadow-soft;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[12px] font-semibold text-ink-600;
+  }
+
+  .input-base {
+    @apply w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-sm text-ink-900 outline-none transition placeholder:text-ink-300 focus:border-gold-400 focus:ring-4 focus:ring-gold-100 disabled:cursor-not-allowed disabled:bg-ink-50 disabled:text-ink-400;
+  }
+
+  .table-th {
+    @apply whitespace-nowrap px-4 py-3 text-left text-[11px] font-bold uppercase tracking-[0.08em] text-ink-400;
+  }
+
+  .table-td {
+    @apply px-4 py-3.5 text-sm text-ink-700;
+  }
+
+  .table-row {
+    @apply border-t border-ink-100/80 transition-colors hover:bg-gold-50/50;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink-300 transition-all hover:bg-white/5 hover:text-white;
+  }
+
+  .sidebar-link-active {
+    @apply bg-gold-400 font-semibold text-ink-950 shadow-gold hover:bg-gold-400 hover:text-ink-950;
+  }
+
+  .page-shell {
+    @apply mx-auto w-full max-w-[1500px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8;
+  }
+
+  .section-title {
+    @apply text-base font-bold text-ink-900;
+  }
+
+  .muted {
+    @apply text-sm text-ink-500;
+  }
+}
+
+/* ============================================================
+   PRINT — Transkrip Nilai
+   ============================================================ */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .print-document,
+  .print-document * {
+    visibility: visible !important;
+  }
+
+  .print-document {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
